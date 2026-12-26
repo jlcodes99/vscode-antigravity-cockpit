@@ -118,6 +118,12 @@
         "title": "Debug Local Account (state.vscdb)",
         "category": "Antigravity",
         "icon": "$(bug)"
+      },
+      {
+        "command": "agCockpit.claudeMemStatus",
+        "title": "Check Claude-Mem Status",
+        "category": "Antigravity",
+        "icon": "$(database)"
       }
     ],
     "keybindings": [
@@ -259,6 +265,31 @@
           "type": "boolean",
           "default": false,
           "description": "Mask sensitive data (email, etc.) in the Plan Details panel."
+        },
+        "agCockpit.claudeMem.enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable optional Claude-Mem (:37777) persistent memory bridge (disabled by default)."
+        },
+        "agCockpit.claudeMem.workerUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:37777",
+          "description": "Loopback URL for the local Claude-Mem worker (non-loopback URLs require HTTPS and allowRemote)."
+        },
+        "agCockpit.claudeMem.project": {
+          "type": "string",
+          "default": "",
+          "description": "Optional locked project identifier for Claude-Mem isolation."
+        },
+        "agCockpit.claudeMem.allowSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Allow writing redacted memories to Claude-Mem (disabled by default)."
+        },
+        "agCockpit.claudeMem.allowRemote": {
+          "type": "boolean",
+          "default": false,
+          "description": "Allow non-loopback HTTPS URLs for Claude-Mem (disabled by default; loopback-only when false)."
         }
       }
     },
@@ -282,6 +313,10 @@
         },
         {
           "command": "agCockpit.retry",
+          "when": "true"
+        },
+        {
+          "command": "agCockpit.claudeMemStatus",
           "when": "true"
         },
         {
