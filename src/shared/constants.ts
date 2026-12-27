@@ -78,6 +78,11 @@ export const CONFIG_KEYS = {
     PROFILE_HIDDEN: 'profileHidden',
     DATA_MASKED: 'dataMasked',
     LANGUAGE: 'language',
+    CLAUDE_MEM_ENABLED: 'claudeMem.enabled',
+    CLAUDE_MEM_WORKER_URL: 'claudeMem.workerUrl',
+    CLAUDE_MEM_PROJECT: 'claudeMem.project',
+    CLAUDE_MEM_ALLOW_SAVE: 'claudeMem.allowSave',
+    CLAUDE_MEM_ALLOW_REMOTE: 'claudeMem.allowRemote',
 } as const;
 
 /** 状态栏显示格式 */

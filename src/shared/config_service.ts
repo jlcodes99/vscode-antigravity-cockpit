@@ -57,6 +57,14 @@ export interface CockpitConfig {
     dataMasked: boolean;
     /** 语言设置（'auto' 跟随 VS Code，或具体语言代码） */
     language: string;
+    /** Claude-Mem 可选集成配置（默认关闭） */
+    claudeMem: {
+        enabled: boolean;
+        workerUrl: string;
+        project: string;
+        allowSave: boolean;
+        allowRemote: boolean;
+    };
 }
 
 /** 配置服务类 */
@@ -140,6 +148,13 @@ class ConfigService {
             profileHidden: config.get<boolean>(CONFIG_KEYS.PROFILE_HIDDEN, false),
             dataMasked: config.get<boolean>(CONFIG_KEYS.DATA_MASKED, false),
             language: this.getConfigStateValue<string>(CONFIG_KEYS.LANGUAGE, 'auto'),
+            claudeMem: {
+                enabled: config.get<boolean>(CONFIG_KEYS.CLAUDE_MEM_ENABLED, false),
+                workerUrl: config.get<string>(CONFIG_KEYS.CLAUDE_MEM_WORKER_URL, 'http://127.0.0.1:37777'),
+                project: config.get<string>(CONFIG_KEYS.CLAUDE_MEM_PROJECT, ''),
+                allowSave: config.get<boolean>(CONFIG_KEYS.CLAUDE_MEM_ALLOW_SAVE, false),
+                allowRemote: config.get<boolean>(CONFIG_KEYS.CLAUDE_MEM_ALLOW_REMOTE, false),
+            },
         };
     }
 

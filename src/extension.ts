@@ -38,6 +38,7 @@ import {
 } from './services/cockpitToolsWs';
 import { cockpitToolsSyncEvents } from './services/cockpitToolsSync';
 import { accountSwitchService, AccountSwitchMode, AccountSwitchModeInput } from './services/accountSwitchService';
+import { checkClaudeMemStatus } from './services/claude_mem';
 
 // 全局模块实例
 let hunter: ProcessHunter;
@@ -238,6 +239,28 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
                 const err = error instanceof Error ? error : new Error(String(error));
                 vscode.window.showErrorMessage(`Local account debug failed: ${err.message}`);
             }
+        }),
+    );
+
+    context.subscriptions.push(
+        vscode.commands.registerCommand('agCockpit.claudeMemStatus', async () => {
+            const cfg = configService.getConfig().claudeMem;
+            const workspaceDir = vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
+            const result = await checkClaudeMemStatus(cfg, workspaceDir);
+            if (result.disabled) {
+                vscode.window.showInformationMessage(
+                    'Claude-Mem integration is disabled (enable agCockpit.claudeMem.enabled to opt in).',
+                );
+                return result;
+            }
+            if (result.ok) {
+                vscode.window.showInformationMessage('Claude-Mem worker (:37777) is online.');
+            } else {
+                vscode.window.showWarningMessage(
+                    `Claude-Mem worker check failed: ${result.error ?? 'offline'}`,
+                );
+            }
+            return result;
         }),
     );
 
